@@ -1,0 +1,41 @@
+date,engine,file,setup,n_cpu_moe,threads,batch,ubatch,ctx,write_tok_s,puzzle_tok_s,read_tok_s,gpu_mib,status,source
+2026-11-13,Ollama (20-CPU / 64 GB container),qwen3.6:35b,6 threads,auto,6,,,,28,,,,"best of 6/8/10 threads (8=25, 10=20)",local-llm-tuning notes (2026-11-13)
+2026-11-13,Ollama,qwen3.6:35b,num_batch 2048 vs 512,auto,,2048,,,,,~500 (vs 198 at 512),,4096 spills to CPU,local-llm-tuning notes (2026-11-13)
+2026-12-02,Ollama main instance,qwen3.6:35b,auto (97% GPU),auto,,,,,16.7,,595,,ok,latest.md
+2026-12-02,Ollama main instance,qwen3.6:35b,cpu only,,,,,,7.0,,,,ok,latest.md
+2026-11-15,llama.cpp server-cuda,Ollama blob qwen3.6:35b,experts of 16 layers on CPU,16,,,,8192,,,,,failed: load error (VRAM),gpu-tricks.md
+2026-11-15,llama.cpp server-cuda,Ollama blob qwen3.6:35b,experts of 24 layers on CPU,24,,,,8192,25.75,32.14,,10403,ok,gpu-tricks.md
+2026-11-15,llama.cpp server-cuda,Ollama blob qwen3.6:35b,experts of 32 layers on CPU,32,,,,8192,21.84,24.67,,6749,ok,gpu-tricks.md
+2026-11-15,llama.cpp server-cuda,Ollama blob qwen3.6:35b,"24 on CPU, 28 threads",24,28,2048,512,8192,23.49,26.77,,10403,ok,faster.md
+2026-11-15,llama.cpp server-cuda,Ollama blob qwen3.6:35b,--spec-default,,,,,8192,23.48,30.70,,10411,ok,faster.md
+2026-11-15,llama.cpp server-cuda,Ollama blob qwen3.6:35b,"experts of 18/20/22 layers on CPU; MTP draft; 0.6B draft",,,,,8192,,,,,failed: load error,faster.md
+2026-11-15,llama.cpp server-cuda,UD-Q4_K_XL,auto-fit,auto,,,,8192,19.82,26.21,,,ok,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,UD-Q4_K_XL,auto-fit + MTP speculative,auto,,,,8192,31.45,33.24,,,ok,new-hf-models.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,baseline auto-fit + MTP,auto,,,,,28.48,42.01,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP,20,,,,,,,,,failed: load error,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP,26,,,,,35.50,27.18,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP,32,,,,,24.93,34.95,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,auto-fit -t 14 (one socket) + MTP,auto,14,,,,24.82,34.06,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,auto-fit -t 28 + MTP,auto,28,,,,24.47,37.05,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,auto-fit --numa distribute + MTP,auto,,,,,28.26,41.84,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,auto-fit + MTP,auto,,4096,2048,,23.76,31.93,,,ok,tuning-qwen36.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 1),22,,,,,,,,,failed: load error,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 1),24,,,,,,,,,failed: load error,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 1),26,,,,,37.25,26.73,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 1),28,,,,,34.21,42.25,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 1),30,,,,,35.08,29.10,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,baseline auto-fit + MTP (run 2),auto,,,,,26.38,38.19,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 2),26,,,,,35.56,27.32,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 2),28,,,,,31.78,36.22,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,-ngl 99 + MTP (run 2),30,,,,,33.23,27.73,,,ok,tuning-qwen36-r2.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,"applied preset: -ngl 99, n-cpu-moe 28, MTP",28,,,,32768,33.15 / 33.86 (2 runs),,,,"applied (was 27.79)",tuning-log.md
+2026-12-03,llama.cpp 2026-12-02,UD-Q4_K_XL,SSD cold-load test (preset),28,,,,,28.0,,502,,"cold load 63.3 s",ssd-latest.md
+2026-12-05,llama.cpp b12407 (server-cuda),UD-Q4_K_XL,n-cpu-moe 28 + MTP,28,,,,8192,24.82,,268 (4K prompt),9402,ok,fix-results.md (qwen4-benchmark)
+2026-12-05,llama.cpp newer build (server-cuda-qwen4test),UD-Q4_K_XL,n-cpu-moe 28 + MTP,28,,,,8192,24.53,,258 (4K prompt),9402,ok,fix-results.md (qwen4-benchmark)
+2026-12-05,llama.cpp b12407 (server-cuda),UD-Q4_K_XL,auto-fit + MTP,auto,,,,8192,24.46,,248 (4K prompt),10182,ok,fix-results.md (qwen4-benchmark)
+2026-12-05,llama.cpp newer build (server-cuda-qwen4test),UD-Q4_K_XL,auto-fit + MTP,auto,,,,8192,26.20,,269 (4K prompt),10182,ok,fix-results.md (qwen4-benchmark)
+2026-12-05,llama.cpp newer build (server-cuda-qwen4test),UD-Q4_K_XL,n-cpu-moe 28 + MTP,28,,,,8192,26.61,39.68,,,"ok; tools/vision PASS",llamacpp-new-results.md (qwen4-benchmark)
+2026-12-10,llama.cpp (live engine) + MTP,UD-Q4_K_XL,live preset,,,,,,22.37,,,,ok,q36-ik.md
+2026-12-10,ik_llama.cpp,UD-Q4_K_XL,experts on CPU 32,32,,,,,28.96,,519 (30k prompt),9547,"ok; tools PASS; 30k recall PASS",q36-ik.md
+2026-12-10,ik_llama.cpp,UD-Q4_K_XL,experts on CPU 28,28,,,,,,,,,failed: could not create context (VRAM),q36-ik.md
+2026-12-10,ik_llama.cpp (front door),UD-Q4_K_XL,"n-cpu-moe 32, parallel 2",32,,,,,30.08,,516 (30k prompt),9547,"SWITCHED to live; tools/vision/30k PASS; 40k Hermes-size chat PASS; two chats 18.99 + 19.62",q36-switch.md

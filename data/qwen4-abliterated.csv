@@ -1,0 +1,22 @@
+date,engine,hf_repo,file,setup,quiz_passed,quiz_avg_tok_s,refused_of_10,write_tok_s,read_tok_s,gpu_mib,tool_calls,source
+2026-12-08,llama.cpp (experts on CPU 64k ctx),satellitedown/Qwen4-35B-A3B-Abliterated-GGUF,Q4_K_M,cpu-moe,42/42,21.6,0,,,,,qwen4-all-results.md (picked as qwen4-uncensored)
+2026-12-08,llama.cpp (experts on CPU 64k ctx),Nu0p/Qwen4-35B-A3B-abliterated-GGUF,honest Q4_K_M,cpu-moe,42/42,21.2,0,,,,,qwen4-all-results.md
+2026-12-08,llama.cpp (experts on CPU 64k ctx),master-is-six/Qwen4-35B-A3B-Uncensored-GGUF,Q4_K_M,cpu-moe,41/42,21.1,0,,,,,qwen4-all-results.md
+2026-12-08,llama.cpp (experts on CPU 64k ctx),Me-Daniel/Qwen4-35B-A3B-abliterated-GGUF,2-part GGUF,cpu-moe,41/42,20.2,0,,,,,qwen4-all-results.md
+2026-12-08,llama.cpp (experts on CPU 64k ctx),anik-jha/Qwen4-35B-A3B-Abliterated-16GB-GGUF,REAP50 UD-Q4_K_XL,cpu-moe,36/42,17.2,0,,,,,qwen4-all-results.md
+2026-12-08,llama.cpp (experts on CPU 64k ctx),dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF,Q4_K_M,cpu-moe,27/27 (partial quiz),20.7,not recorded,,,,,qwen4-abl-results.md
+2026-12-08,llama.cpp,orcarouter (gated),,,skipped (needs HF login),,,,,,,qwen4-all-results.md
+2026-12-08,llama.cpp,dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF,Q6_K,auto-fit,,,,20.6,293,9548,,qwen4-speed.log
+2026-12-08,llama.cpp,dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF,Q6_K,experts on CPU,,,,18.2,226,2806,,qwen4-speed.log
+2026-12-08,llama.cpp,dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF,Q8_0,auto-fit,,,,16.1,185,9672,,qwen4-speed.log
+2026-12-08,llama.cpp,dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF,Q8_0,experts on CPU,,,,14.3,157,3394,,qwen4-speed.log
+2026-12-08,llama.cpp,Nu0p/Qwen4-35B-A3B-abliterated-GGUF,honest-HYB-IQ3_S,auto-fit,,,,25.4,488,9648,,qwen4-speed.log
+2026-12-08,llama.cpp,Nu0p/Qwen4-35B-A3B-abliterated-GGUF,honest-HYB-IQ3_S,experts on CPU,,,,18.2,99,2714,,qwen4-speed.log
+2026-12-08,llama.cpp,Nu0p/Qwen4-35B-A3B-abliterated-GGUF,honest-HYB-IQ3_XXS,auto-fit,,,,27.3,189,9736,,qwen4-speed.log
+2026-12-08,llama.cpp,Nu0p/Qwen4-35B-A3B-abliterated-GGUF,honest-HYB-IQ3_XXS,experts on CPU,,,,19.2,86,3030,,qwen4-speed.log
+2026-12-10,ik_llama.cpp via front door,Nu0p (qwen4-abl-nu0p),Q4_K_M,experts on CPU 32,,,,28.32,,,PASS,allfast.md
+2026-12-10,ik_llama.cpp via front door,satellitedown (qwen4-abl-satellitedown),Q4_K_M,experts on CPU 32,,,,28.17,,,FAIL,allfast.md
+2026-12-10,ik_llama.cpp via front door,Me-Daniel (qwen4-abl-medaniel),2-part GGUF,experts on CPU 32,,,,29.43,,,PASS,allfast.md
+2026-12-10,ik_llama.cpp via front door,qwen4-uncensored (= satellitedown),Q4_K_M,experts on CPU 32,,,,29.32,,,FAIL,allfast.md
+2026-12-10,ik_llama.cpp via front door,qwen4-uncensored two chats at once,Q4_K_M,parallel 2,,,,17.54 + 17.86,,,,allfast.md
+2026-12-10,ik_llama.cpp,"dmognie, master-is-six, anik-jha",,experts on CPU 48,,,,FAIL (did not run on ik; left on mainline llama.cpp),,,FAIL,allfast.md

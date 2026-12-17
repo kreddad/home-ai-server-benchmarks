@@ -1,0 +1,49 @@
+date,engine,model,quant_or_tag,size_gb,setup,write_tok_s,puzzle_or_code_tok_s,gpu_mib,status,source
+2026-11-15,llama.cpp server-cuda,qwen2.5:0.5b,Ollama blob,0,auto-fit,218.0,217.3,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3:0.6b,Ollama blob,0,auto-fit,183.8,182.9,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen2.5:1.5b,Ollama blob,0,auto-fit,132.3,131.9,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,llava:7b,Ollama blob,4,auto-fit,59.48,59.43,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen2.5-coder:7b,Ollama blob,4,auto-fit,53.88,53.93,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen2.5:7b-instruct-q4_K_M,Ollama blob,4,auto-fit,53.77,53.71,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,mannix/llama3.1-8b-abliterated:tools-q4_k_m,Ollama blob,4,auto-fit,50.89,51.22,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,deepseek-r1:8b-llama-distill-q4_K_M,Ollama blob,4,auto-fit,50.87,50.86,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,deepseek-coder-v2:16b,Ollama blob,8,auto-fit,49.56,49.02,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3-vl:8b-instruct,Ollama blob,5,auto-fit,49.14,49.23,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3-vl:8b,Ollama blob,5,auto-fit,48.63,48.44,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,deepseek-r1:8b,Ollama blob,5,auto-fit,48.09,47.83,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3:14b-q4_K_M,Ollama blob,9,auto-fit,29.13,29.13,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,huihui_ai/deepseek-r1-abliterated:14b,Ollama blob,8,auto-fit,29.07,29.14,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,deepseek-r1:14b,Ollama blob,8,auto-fit,29.06,28.99,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen2.5:14b,Ollama blob,8,auto-fit,28.98,29.12,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,gemma4:12b,Ollama blob,7,auto-fit,25.22,30.41,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3-coder:30b,Ollama blob,18,auto-fit,23.85,23.87,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,huihui_ai/qwen3-coder-abliterated:30b-a3b-instruct-q4_K_M,Ollama blob,18,auto-fit,23.17,25.12,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3.6:35b,Ollama blob,21,auto-fit,22.44,26.70,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,nemotron-3.5-lightning:30b,Ollama blob,25,auto-fit,22.01,23.35,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,gemma4:26b-a4b-it-mtp-q4_K_M,Ollama blob,17,auto-fit,17.59,20.91,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3-next:80b,Ollama blob,50,auto-fit,7.213,6.883,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,huihui_ai/mistral-small-abliterated:24b,Ollama blob,14,auto-fit,4.129,4.161,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,qwen3.8:27b,Ollama blob,16,auto-fit,2.796,2.832,,ok,llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,"gemma3:4b, ministral-3:8b/14b, qwen3.5:9b, gemma4:e4b, gpt-oss:20b, devstral-small-2:24b, glm-4.7-flash, qwen3.5-abliterated 9b/27b/35b",Ollama blob,,auto-fit,,,,failed: model loading error (Ollama-format blob not loadable by llama.cpp),llamacpp-all.md
+2026-11-15,llama.cpp server-cuda,gemma-4-26B_q4_0-it,HF GGUF q4_0 (QAT),14,auto-fit,29.65,30.73,,ok,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,Qwen3.6-35B-A3B,UD-Q4_K_XL (unsloth),22,auto-fit,19.82,26.21,,ok,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,Qwen3.6-35B-A3B,UD-Q4_K_XL (unsloth),22,auto-fit + MTP speculative,31.45,33.24,,ok,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,Qwen3.8-35B-A3B,Q4_K_M,21,auto-fit,21.05,25.80,,ok,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,K2-Horizon-MoVA-36B-A4B,Q4_K_M,22,auto-fit,13.68,13.33,,ok,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,"qwen3-next:80b, gpt-oss:120b, qwen3.5:122b",Ollama blob,50-81,auto-fit,,,,failed: did not start / loading error,new-hf-models.md
+2026-11-15,llama.cpp server-cuda,LFM2.5-24B-A2B,Q4_K_M,,auto-fit,37.65,34.65,,ok,more-models.md
+2026-11-15,llama.cpp server-cuda,Ling-3.0-flash,Q4_K_M,72,auto-fit,1.369,3.385,,ok,more-models.md
+2026-11-15,llama.cpp server-cuda,Leanstral-1.5-119B-A6B,Q4_K_M,68,auto-fit,4.053,7.997,,ok,more-models.md
+2026-11-15,llama.cpp server-cuda,Gemma 4 26B-A4B MTP,Q4,,experts of 16 layers on CPU,20.64,23.84,10835,ok,new-models.md
+2026-11-15,llama.cpp server-cuda,Gemma 4 26B-A4B MTP,Q4,,all on GPU / 8 layers on CPU,,,,failed: model loading error (VRAM),new-models.md
+2026-11-15,llama.cpp server-cuda,DeepSeek V4.1 Flash (763B),UD-IQ1_S,217,experts in RAM/disk rest on GPU,0.0,,,ok (read 0.27 tok/s; load 25 min),deepseek-v41.md
+2026-12-03,llama.cpp 2026-12-02,Qwen3.6-35B-A3B,UD-Q4_K_XL,22,auto-fit + MTP,29.35,39.28,10243,ok,new-candidates.md
+2026-12-03,llama.cpp 2026-12-02,NVIDIA-Nemotron-3.5-Lightning-30B-A3B,UD-Q4_K_XL,24,auto-fit,24.35,24.61,9735,ok,new-candidates.md
+2026-12-03,llama.cpp 2026-12-02,Qwen3-Coder-Next,UD-Q4_K_XL,47,auto-fit,14.23,17.53,10089,ok,new-candidates.md
+2026-12-03,llama.cpp 2026-12-02,Inkling-2-Mini,UD-Q4_K_XL,17,auto-fit,9.099,9.315,9885,ok,new-candidates.md
+2026-12-03,llama.cpp 2026-12-02,Qwen3.8-Flash-Next,UD-Q3_K_XL,,auto-fit (from SSD),6.978,8.559,9923,ok,new-candidates.md
+2026-12-03,llama.cpp 2026-12-02,flint-v1.1 (40B/2.5B active),UD-Q4_K_XL,24,auto-fit,27.50,27.56,10161,ok,flint-qwen27b.md
+2026-12-03,llama.cpp 2026-12-02,Qwen3.8-27B (dense),UD-Q2_K_XL,10,auto-fit,15.14,17.29,9933,ok,flint-qwen27b.md
+2026-12-03,llama.cpp 2026-12-02,Qwen3.8-27B (dense),UD-IQ3_XXS,11,auto-fit,8.268,9.418,10089,ok,flint-qwen27b.md
+2026-12-14,llama.cpp b13258,Inkling 2 Mini,IQ4_XS,,n-cpu-moe 16 (0/8/12 did not load),10.90,10.97,9075,ok; 24k recall FAIL (read 217 tok/s); quiz 12/12,inkling.log
+2026-12-13,Magnitude (Vulkan),Qwen4-35B-A3B,UD-IQ4_XS,32.9,default,12.37,15.12,9080,ok; 24k recall PASS (read 324 tok/s),magnitude.log

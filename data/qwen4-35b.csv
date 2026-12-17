@@ -1,0 +1,52 @@
+date,engine,file,setup,n_cpu_moe,ubatch,ctx,write_tok_s,puzzle_or_code_tok_s,read_tok_s,gpu_mib,status,source
+2026-12-05,Ollama 0.40.21,qwen4:35b-a3b-q4_K_M (23.4 GB loaded),auto (hybrid: 9.2 of 23.4 GB on GPU),auto,,32768,10.32,,304 (3k prompt),9240 MB (Ollama size_vram),"4/4 tests PASS (arithmetic, tool call, vision, 32k context)",results.json (qwen4-benchmark)
+2026-12-05,Ollama 0.40.21,qwen4:35b-a3b-q4_K_M,CPU only (num_gpu 0),,,,5.7,,36,0,ok,modes-results.md
+2026-12-05,Ollama 0.40.21,qwen4:35b-a3b-q4_K_M,"auto threads, batch 512",auto,,,18.2,,,8.6 GB,ok,fix-results.md
+2026-12-05,Ollama 0.40.21,qwen4:35b-a3b-q4_K_M,"auto threads, batch 1024",auto,,,18.9,,,8.6 GB,ok,fix-results.md
+2026-12-05,Ollama 0.40.21,qwen4:35b-a3b-q4_K_M,"auto threads, batch 2048",auto,,,17.8,,,8.6 GB,ok,fix-results.md
+2026-12-05,llama.cpp b12407,UD-Q4_K_XL (unsloth),"auto-fit, ncm 28, ncm 32, MTP, CPU-only",,,8192,,,,,failed: load_model failed (build predates Qwen 4 support),llamacpp-results.md / modes-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,auto-fit,auto,,8192,19.41,23.87,,,"tool call FAIL, vision PASS",llamacpp-new-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,ngl 99,28,,8192,19.35,23.87,,,tools/vision PASS,llamacpp-new-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,ngl 99,32,,8192,18.34,22.52,,,tools/vision PASS,llamacpp-new-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,ngl 99,36,,8192,17.52,21.37,,,tools/vision PASS,llamacpp-new-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,auto-fit + MTP draft,auto,,8192,23.79,29.68,,,tools/vision PASS,llamacpp-new-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,auto-fit + MTP,auto,,8192,20.23,,200 (4K prompt),10178,ok,fix-results.md
+2026-12-05,llama.cpp newer build,UD-Q4_K_XL,n-cpu-moe 28 + MTP,28,,8192,,,,,failed: load error (VRAM),fix-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 32,32,2048,65536,20.0,,330,9913,"best; applied (+14% vs 17.7 baseline)",qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 32,32,1024,65536,19.8,,267,9187,ok,qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 36,36,1024,65536,18.0,,262,6939,ok,qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 40,40,1024,65536,18.2,,146,4691,ok,qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 44,44,1024,65536,17.3,,151,4691,ok,qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,cpu-moe (all experts on CPU),all,1024,65536,17.7,,150,4691,ok,qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,cpu-moe all + MTP,all,,65536,16.1,,167,6899,ok,qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 28,28,1024,65536,,,,,failed: load error (VRAM),qwen4-tune-results.md
+2026-12-08,llama.cpp,UD-Q4_K_XL,n-cpu-moe 32 + MTP,32,,65536,,,,,failed: load error (VRAM),qwen4-tune-results.md
+2026-12-10,llama.cpp (live build),UD-Q4_K_XL,ncm 32,32,2048,8192,15.30,19.04,509 (~6k prompt),8447,ok,qwen4-engines3.md
+2026-12-10,llama.cpp (live build) + MTP,UD-Q4_K_XL,ncm 32,32,2048,8192,16.70,21.59,464,9527,ok,qwen4-engines3.md
+2026-12-10,llama.cpp b13151,UD-Q4_K_XL,ncm 32,32,2048,8192,15.07,20.64,515,8079,ok,qwen4-engines3.md
+2026-12-10,llama.cpp b13151 + MTP,UD-Q4_K_XL,ncm 32,32,2048,8192,19.35,22.81,490,9665,ok,qwen4-engines3.md
+2026-12-10,ik_llama.cpp b8ca6da (sm_61 build),UD-Q4_K_XL,ncm 32,32,2048,8192,24.21,23.66,585,8549,ok,qwen4-engines3.md
+2026-12-10,llama.cpp (live build),UD-Q4_K_XL,ncm 28,28,2048,8192,17.26,18.67,565,10279,ok,qwen4-engines3.md
+2026-12-10,llama.cpp b13151,UD-Q4_K_XL,ncm 28,28,2048,8192,17.48,21.22,553,10327,ok,qwen4-engines3.md
+2026-12-10,ik_llama.cpp b8ca6da,UD-Q4_K_XL,ncm 28,28,2048,8192,27.73,26.88,609,10401,ok,qwen4-engines3.md
+2026-12-10,llama.cpp / ik_llama.cpp,UD-Q4_K_XL,ncm 20 and ncm 24,20/24,2048,8192,,,,,failed: OOM on all three engines,qwen4-engines3.md
+2026-12-10,llama.cpp (live build),UD-Q4_K_XL,CPU only,,,8192,5.742,6.084,346,841,ok,qwen4-engines3.md
+2026-12-10,llama.cpp b13151,UD-Q4_K_XL,CPU only,,,8192,5.667,6.015,347,841,ok,qwen4-engines3.md
+2026-12-10,ik_llama.cpp,UD-Q4_K_XL,CPU only,,,8192,10.45,10.21,372,2625,ok,qwen4-engines3.md
+2026-12-10,ik_llama.cpp,UD-Q4_K_XL,CPU only -rtr,,,8192,7.298,7.329,157,757,ok (slower than without -rtr),qwen4-engines3.md
+2026-12-10,Strata 0.2.20,UD-Q4_K_XL,Balanced (MTP off/on),,,,,,,,failed: did not start,qwen4-engines3.md
+2026-12-10,ik_llama.cpp via front door,UD-Q4_K_XL,"ncm 32, parallel 2",32,2048,,26.60,,469 (30k prompt),9737,"SWITCHED live; tools/vision/30k PASS; two chats 16.15 + 15.79",front-switch.md
+2026-12-10,ik_llama.cpp via front door,UD-Q4_K_XL,"ncm 32, parallel 2 (re-check)",32,2048,,26.96,,469 (30k prompt),10617,"tools/vision/30k PASS; 40k Hermes-size chat PASS",allfast.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,CPU experts 32,32,,,26.70,26.39,,10929,tools PASS; 30k recall PASS,unsloth2.md
+2026-12-12,ik_llama.cpp,UD-IQ4_XS,CPU experts 30 (22/26 did not load),30,,,31.40,30.49,,11059,tools PASS; 30k recall PASS -> chosen as new default,unsloth2.md
+2026-12-12,ik_llama.cpp,UD-Q3_K_XL,CPU experts 30 (22/26 did not load),30,,,30.65,30.08,,10849,tools PASS; 30k recall PASS,unsloth2.md
+2026-12-12,ik_llama.cpp,UD-IQ3_XXS,CPU experts 26 (22 did not load),26,,,31.57,31.53,,,tools PASS; 30k recall FAIL,unsloth2.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,"1 chat slot, no trick (baseline)",32,,,27.17,26.98,,9979,tools/recall PASS,unsloth3.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,1 chat + dflash Q4 draft x4,32,,,21.33,22.21,,10791,tools/recall PASS,unsloth3.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,1 chat + dflash Q4 draft x8,32,,,21.45,21.63,,11043,tools/recall PASS,unsloth3.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,1 chat + dflash Q8 draft x4,32,,,21.52,22.97,,10975,tools/recall PASS,unsloth3.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,1 chat + ngram speculation,32,,,26.42,26.42,,10043,tools/recall PASS,unsloth3.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,1 chat + MTP Q8 draft,36,,,27.72,30.29,,,tools PASS; 30k recall FAIL,unsloth3.md
+2026-12-12,ik_llama.cpp,UD-Q4_K_XL,1 chat + MTP Q4 draft,36,,,26.42,29.23,,,tools PASS; 30k recall FAIL,unsloth3.md
+2026-12-13,ik_llama.cpp (front door),UD-IQ4_XS,live default,32,,,29.21,28.39,583 (24k prompt),,24k recall PASS,magnitude.log
+2026-12-14,ik_llama.cpp (front door),UD-IQ4_XS,live default,32,,,29.89,29.11,586 (24k prompt),,"24k recall PASS; quiz 12/12",inkling.log
