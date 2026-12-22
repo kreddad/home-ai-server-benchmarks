@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.svg" alt="Home AI Server Benchmarks: GTX 1080 Ti 11 GB, 2x Xeon E5-2660 v4, 128 GB, Unraid" width="900"></p>
+<p align="center"><img src="images/banner.svg" alt="GTX 1080 Ti AI Benchmarks: GTX 1080 Ti 11 GB, 2x Xeon E5-2660 v4, 128 GB, Unraid" width="900"></p>
 
 <p align="center">
 <img alt="GPU" src="https://img.shields.io/badge/GPU-GTX%201080%20Ti%2011%20GB-76b900">
@@ -10,13 +10,21 @@
 <img alt="Tested" src="https://img.shields.io/badge/tested-Nov%E2%80%93Dec%202026-555555">
 </p>
 
-# Running local AI on a GTX 1080 Ti home server: benchmarks and lessons
+# GTX 1080 Ti AI Benchmarks: 48 local models, plus image, video and 3D
+
+### What an 11 GB Pascal card from 2017 can still do in 2026: speeds, failures and fixes
+
+> **🆕 Update, 21 December 2026:** a newer engine is much faster on this same card. With [Strata](https://github.com/Niko1221/Strata), a Qwen4 35B model reached **72 tokens/s**, against about 31 with ik_llama.cpp below. The model files differ, so this compares setups. **[See the new GTX 1080 Ti test with charts →](https://github.com/kreddad/strata-unraid-benchmark)**
 
 This is a log of running local LLMs, image and video models, 3D-character tools and voice models on one old home server with a **single 11 GB Pascal GPU**. The tests ran between 13 November and 15 December 2026.
 
 Every number here was copied from a result file that the test scripts wrote. Each table names the file it came from, and the full tables are in [`data/`](data/) as CSV. Where a test never ran, failed, or its output is unreliable, this report says so instead of filling in a value. Nothing was re-measured for this write-up.
 
+**Jump to:** [Results](#at-a-glance) · [Problems and fixes](#problems-we-hit-and-what-we-solved) · [Software and models](#software-and-models-we-used) · [Feedback](#we-want-your-feedback)
+
 ## At a glance
+
+*These answers are from before the Strata test.*
 
 | Question | Answer (measured) | Source |
 |---|---|---|
@@ -25,10 +33,25 @@ Every number here was copied from a result file that the test scripts wrote. Eac
 | llama.cpp vs Ollama | llama.cpp faster on most models that fit (+33% to +954%), slower on a few (Gemma 4) | llamacpp-all.md |
 | Biggest model that was still usable | gpt-oss-120b on Ollama: ~10.5 tok/s, 17 min cold load from HDD | latest.md, 20261115-0256.md |
 | What is too slow | 70B dense (0.2 tok/s), 27B dense (2.8–5.7 tok/s), 763B at IQ1 (~0 tok/s) | 20261115-0256.md, llamacpp-all.md, deepseek-v41.md |
-| Do draft/MTP tricks help? | Not on 11 GB with MoE offload: −21% to +2%, and the +2% MTP run failed 30k recall | unsloth3.md |
+| Do draft/MTP tricks help? | Not with ik_llama.cpp on 11 GB with MoE offload (they did help later with Strata): −21% to +2%, and the +2% MTP run failed 30k recall | unsloth3.md |
 | Image / video | FLUX Klein 1 MP in 2.2 min, H3 Image 1 MP in 2.5 min, H3 video 2 s in 5.5 min | create-test.log |
 
 **Short version:** on an 11 GB GTX 1080 Ti with lots of system RAM, the useful models are **35B mixture-of-experts (MoE) models at about 4 bits**. Keep attention and some expert layers on the GPU and the rest of the experts on the CPU. With **ik_llama.cpp**, Qwen 4 35B-A3B (UD-IQ4_XS) writes at **~29–31 tok/s** and Qwen 3.6 35B-A3B at **~29–30 tok/s**. Mainline llama.cpp gets 15–20 tok/s on the same Qwen 4 setup, and Ollama about 10–19. Dense 27B+ models and anything that has to live mostly in RAM are too slow to use.
+
+## Problems we hit, and what we solved
+
+| Problem | Result | What we did |
+|---|---|---|
+| Long prompts ran out of card memory | ✅ Solved | Lowered `ubatch` from 2048 to 1024 |
+| The engine shut down just as a request arrived | ✅ Solved | Mark the request as active before the engine starts |
+| One failed load blocked the model for good | ✅ Solved | Retry after 5 minutes, and free the image tool's memory first |
+| New PyTorch builds do not support this card | ✅ Solved for voice | Used the cu126 build instead of cu128 |
+| 3D characters failed | 🟡 Partly | The native path works in 8–10 minutes. The low-poly path is still broken |
+| Guess-ahead (MTP) did not help | ✅ Solved later | No gain with ik_llama.cpp, but it helped with [Strata](https://github.com/kreddad/strata-unraid-benchmark) |
+| 3D rigging tools | ❌ Open | They need `flash_attn`, which has no Pascal build |
+| Wan 2.2 video and voice speed | ❌ Not measured | No timings yet |
+
+Details are in [section 5](#5-lessons-for-pascal-and-11-gb-cards).
 
 ## Contents
 
@@ -373,3 +396,26 @@ A DSpark drafter test (llama.cpp PR build) never ran because the build failed (`
 | [`tools/make_charts.py`](tools/make_charts.py) | Re-draws the charts; no dependencies, each value names its source file |
 
 The `source` column in each CSV names the result file the row came from. Those files were written by unattended benchmark scripts on the server, and the raw files are not published.
+
+## Software and models we used
+
+Thank you to the people who made these. If they help you, give their projects a ⭐.
+
+| Software | Used for |
+|---|---|
+| [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) | Fastest engine in this report for big MoE models |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Main engine for the other models |
+| [Ollama](https://github.com/ollama/ollama) | The 48-model speed test |
+| [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | Image, video and 3D |
+| [Unraid](https://unraid.net) and [Docker](https://www.docker.com) | The home server |
+
+| Main models | Page |
+|---|---|
+| Qwen 4 35B-A3B | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), files by [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) |
+| Qwen 3.6 35B-A3B | [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), files by [Unsloth](https://huggingface.co/unsloth) |
+| Abliterated Qwen 4 | [Nu0p](https://huggingface.co/Nu0p/Qwen4-35B-A3B-abliterated-GGUF), [dmognie](https://huggingface.co/dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF), [satellitedown](https://huggingface.co/satellitedown/Qwen4-35B-A3B-Abliterated-GGUF) |
+
+## We want your feedback
+
+- **Have another GPU?** [Post your result](https://github.com/kreddad/strata-unraid-benchmark/issues/new?template=gpu-result.yml), so people can compare cards.
+- **Found a mistake, or know a fix?** [Tell us](https://github.com/kreddad/home-ai-server-benchmarks/issues/new).

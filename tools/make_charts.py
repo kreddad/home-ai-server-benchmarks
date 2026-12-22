@@ -144,16 +144,21 @@ ranked("qwen4-quants.svg",
        35, 5, "KLD = KL divergence vs UD-Q4_K_XL (quality.md)")
 
 # Banner
-W, H = 900, 200
-b = [f'<rect width="{W}" height="{H}" rx="10" fill="#0e3d7e"/>',
-     t(36, 64, "Home AI Server Benchmarks", 34, "#ffffff", weight="700"),
-     t(36, 96, "Local LLMs, image, video, 3D and voice on one 11 GB Pascal GPU", 16, "#cce3fd"),
-     t(36, 122, "GTX 1080 Ti 11 GB · 2× Xeon E5-2660 v4 · 128 GB DDR4 · Unraid 7.3", 13, "#9dc8f7")]
-stats = [("31.4", "tok/s · Qwen 4 35B-A3B"), ("48", "models in the Ollama sweep"), ("11 GB", "VRAM · compute 6.1")]
-for i, (big, small) in enumerate(stats):
-    x = 36 + i * 280
-    b.append(t(x, 168, big, 26, "#ffffff", weight="700"))
-    b.append(t(x + (len(big) * 16 + 10), 166, small, 12, "#cce3fd"))
+W, H = 960, 330
+b = ['<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient>'
+     '<radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>',
+     f'<rect width="{W}" height="{H}" rx="22" fill="url(#bg)"/><circle cx="800" cy="60" r="270" fill="url(#glow)"/>',
+     t(48, 62, "LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017", 16, "#2fd6b0", weight="700"),
+     t(48, 116, "GTX 1080 Ti AI Benchmarks", 46, "#f3f6fc", weight="700"),
+     t(48, 152, "Local LLMs, image, video and 3D on one old home server, with every number sourced.", 20, "#a9b7d0")]
+stats = [("48", "local models", "in the Ollama speed test"), ("31.4", "tokens/s", "Qwen4 35B on ik_llama.cpp"),
+         ("2.2", "minutes", "for a 1-megapixel image")]
+for i, (big, small, line) in enumerate(stats):
+    x = 48 + i * 294
+    b.append(f'<rect x="{x}" y="180" width="276" height="118" rx="16" fill="#fff" fill-opacity=".07"/>')
+    b.append(t(x + 22, 236, big, 44, "#2fd6b0", weight="700"))
+    b.append(t(x + 34 + len(big) * 26 - 12 * big.count("."), 236, small, 18, "#f3f6fc", weight="700"))
+    b.append(t(x + 22, 272, line, 17, "#a9b7d0"))
 (OUT / "banner.svg").write_text(
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{"".join(b)}</svg>',
     encoding="utf-8")
