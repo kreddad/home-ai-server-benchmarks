@@ -149,7 +149,7 @@ b = ['<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><s
      '<radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>',
      f'<rect width="{W}" height="{H}" rx="22" fill="url(#bg)"/><circle cx="800" cy="60" r="270" fill="url(#glow)"/>',
      t(48, 62, "LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017", 16, "#2fd6b0", weight="700"),
-     t(48, 116, "GTX 1080 Ti AI Benchmarks", 46, "#f3f6fc", weight="700"),
+     t(48, 116, "1080 Ti vs 48 AI Models", 46, "#f3f6fc", weight="700"),
      t(48, 152, "Local LLMs, image, video and 3D on one old home server, with every number sourced.", 20, "#a9b7d0")]
 stats = [("48", "local models", "in the Ollama speed test"), ("31.4", "tokens/s", "Qwen4 35B on ik_llama.cpp"),
          ("2.2", "minutes", "for a 1-megapixel image")]

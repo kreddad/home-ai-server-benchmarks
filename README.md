@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.svg" alt="GTX 1080 Ti AI Benchmarks: GTX 1080 Ti 11 GB, 2x Xeon E5-2660 v4, 128 GB, Unraid" width="900"></p>
+<p align="center"><img src="images/banner.svg" alt="1080 Ti vs 48 AI models: GTX 1080 Ti 11 GB, 2x Xeon E5-2660 v4, 128 GB, Unraid" width="900"></p>
 
 <p align="center">
 <img alt="GPU" src="https://img.shields.io/badge/GPU-GTX%201080%20Ti%2011%20GB-76b900">
@@ -10,9 +10,9 @@
 <img alt="Tested" src="https://img.shields.io/badge/tested-Nov%E2%80%93Dec%202026-555555">
 </p>
 
-# GTX 1080 Ti AI Benchmarks: 48 local models, plus image, video and 3D
+# GTX 1080 Ti in 2026: I Tested 48 AI Models on This 2017 GPU 🔥
 
-### What an 11 GB Pascal card from 2017 can still do in 2026: speeds, failures and fixes
+### Which ones still run well on 11 GB? Real speeds, failures and fixes, plus image, video and 3D
 
 > **🆕 Update, 21 December 2026:** a newer engine is much faster on this same card. With [Strata](https://github.com/Niko1221/Strata), a Qwen4 35B model reached **72 tokens/s**, against about 31 with ik_llama.cpp below. The model files differ, so this compares setups. **[See the new GTX 1080 Ti test with charts →](https://github.com/kreddad/strata-unraid-benchmark)**
 
