@@ -1,9 +1,9 @@
-<p align="center"><img src="images/banner.svg" alt="1080 Ti vs 48 AI models: GTX 1080 Ti 11 GB, 2x Xeon E5-2660 v4, 128 GB, Unraid" width="900"></p>
+<p align="center"><img src="images/banner.svg" alt="1080 Ti vs 48 AI models: GTX 1080 Ti 11 GB, 128 GB RAM, Unraid" width="900"></p>
 
 <p align="center">
 <img alt="GPU" src="https://img.shields.io/badge/GPU-GTX%201080%20Ti%2011%20GB-76b900">
 <img alt="Arch" src="https://img.shields.io/badge/arch-Pascal%20sm__61-555555">
-<img alt="CPU" src="https://img.shields.io/badge/CPU-2x%20Xeon%20E5--2660%20v4-0071c5">
+<img alt="CPU: two older server processors" src="https://img.shields.io/badge/CPU-two%20older%20server%20processors-0071c5">
 <img alt="RAM" src="https://img.shields.io/badge/RAM-128%20GB%20DDR4-555555">
 <img alt="OS" src="https://img.shields.io/badge/OS-Unraid%207.3-f15a2c">
 <img alt="Engines" src="https://img.shields.io/badge/engines-ik__llama.cpp%20%7C%20llama.cpp%20%7C%20Ollama%20%7C%20ComfyUI-257de0">
@@ -69,8 +69,8 @@ Details are in [section 5](#5-lessons-for-pascal-and-11-gb-cards).
 
 | Part | What it is | Source |
 |---|---|---|
-| Chassis | Lenovo ThinkServer RD350 | `dmidecode` |
-| CPU | 2 × Intel Xeon E5-2660 v4 (14 cores / 28 threads each, 56 threads total, 2.0 GHz base / 3.2 GHz max, 2 NUMA nodes) | `lscpu` |
+| Chassis | Older rack server | `dmidecode` |
+| CPU | Two older server processors | `lscpu` |
 | RAM | 128 GB DDR4-2400 (8 × 16 GB, 8 slots empty); the OS reports 125 GB | `dmidecode`, `free` |
 | GPU | NVIDIA GeForce **GTX 1080 Ti, 11 GB** (11264 MiB), Pascal, compute capability **6.1**, 250 W limit, PCIe 3.0 x16 | `nvidia-smi` |
 | Driver | 580.173.02 (reports CUDA 13.0) | `nvidia-smi` |
@@ -82,7 +82,7 @@ Why this hardware matters:
 
 - **11 GB of VRAM** decides almost everything. A 35B MoE at Q4 is 21–36 GB, so most of it has to stay in system RAM.
 - **Pascal (sm_61)** has no tensor cores and no fast int8/fp8 path. **CUDA 13 dropped Pascal**, and many prebuilt PyTorch wheels (cu128) contain no sm_61 kernels. See §5.
-- **Two older Xeons** give plenty of memory bandwidth for MoE experts kept on the CPU, but each core is slow. Large dense models running on the CPU are very slow (§3.1).
+- **Two older server processors** give plenty of memory bandwidth for MoE experts kept on the CPU, but each core is slow. Large dense models running on the CPU are very slow (§3.1).
 
 ## 2. How the models are served
 
